@@ -1,0 +1,60 @@
+# Thiên đạo thư viện - Flutter App
+# pubspec.yaml - Khai báo tên, version và tất cả packages của project.
+# Packages chính: go_router (điều hướng), flutter_riverpod (state management),
+# dio (HTTP client), shared_preferences (lưu cục bộ), google_fonts (font chữ).
+
+name: thien_dao_thu_vien
+description: "Ứng dụng đọc truyện Tiên Hiệp / Huyền Huyễn"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ── UI ─────────────────────────────────────────────────────────────
+  cupertino_icons: ^1.0.8
+  google_fonts: ^8.0.2 # Font chữ đẹp (Nunito, Roboto...)
+
+  # ── Điều hướng ─────────────────────────────────────────────────────
+  go_router: ^14.8.1 # Routing khai báo, hỗ trợ deep link
+
+  # ── State Management ───────────────────────────────────────────────
+  flutter_riverpod: ^2.6.1 # Reactive state management
+  riverpod_annotation: ^2.6.1 # Code generation cho Riverpod
+
+  # ── Network ────────────────────────────────────────────────────────
+  dio: ^5.8.0+1 # HTTP client mạnh, có interceptor
+  retrofit: ^4.4.2 # Code gen cho API interface (tương tự Retrofit Android)
+
+  # ── Storage cục bộ ────────────────────────────────────────────────
+  shared_preferences: ^2.5.2 # Lưu token, cài đặt user
+  flutter_secure_storage: ^9.2.4 # Lưu token an toàn (Keychain/Keystore)
+
+  # ── Utilities ─────────────────────────────────────────────────────
+  freezed_annotation: ^2.4.4 # Immutable data classes
+  json_annotation: ^4.9.0 # JSON serialization
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+  # Code generation
+  build_runner: ^2.4.15
+  freezed: ^2.5.8
+  json_serializable: ^6.9.4
+  riverpod_generator: ^2.6.4
+  retrofit_generator: ^9.1.9
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+
+  # fonts: (dùng google_fonts package thay vì font local)
