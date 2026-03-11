@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.thiendaothuv" "\0"
-            VALUE "FileDescription", "thien_dao_thu_vien" "\0"
+            VALUE "CompanyName", "com.app" "\0"
+            VALUE "FileDescription", "app_doctruyen" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "thien_dao_thu_vien" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.thiendaothuv. All rights reserved." "\0"
-            VALUE "OriginalFilename", "thien_dao_thu_vien.exe" "\0"
-            VALUE "ProductName", "thien_dao_thu_vien" "\0"
+            VALUE "InternalName", "com.app.doctruyen" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.app. All rights reserved." "\0"
+            VALUE "OriginalFilename", "app_doctruyen.exe" "\0"
+            VALUE "ProductName", "app_doctruyen" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

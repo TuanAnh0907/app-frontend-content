@@ -1,6 +1,6 @@
 {
-    "name": "thien_dao_thu_vien",
-    "short_name": "thien_dao_thu_vien",
+    "name": "app_doctruyen",
+    "short_name": "app_doctruyen",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
