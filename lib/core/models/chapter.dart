@@ -32,9 +32,7 @@ class ChapterMeta {
     wordCount: json['word_count'] as int?,
     isVip: (json['is_vip'] as bool?) ?? false,
     viewCount: (json['view_count'] as int?) ?? 0,
-    publishedAt: json['published_at'] != null
-        ? DateTime.tryParse(json['published_at'] as String)
-        : null,
+    publishedAt: json['published_at'] != null ? DateTime.tryParse(json['published_at'] as String) : null,
     createdAt: DateTime.parse(json['created_at'] as String),
   );
 

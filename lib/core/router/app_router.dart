@@ -2,14 +2,15 @@
 // Cấu hình toàn bộ điều hướng của app bằng go_router.
 // Pattern: di chuyển giữa các màn hình qua named routes.
 
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:thien_dao_thu_vien/core/models/chapter.dart';
-import 'package:thien_dao_thu_vien/core/models/story.dart';
-import 'package:thien_dao_thu_vien/features/auth/presentation/screens/login_screen.dart';
-import 'package:thien_dao_thu_vien/features/home/presentation/screens/home_screen.dart';
-import 'package:thien_dao_thu_vien/features/reader/presentation/screens/reader_screen.dart';
-import 'package:thien_dao_thu_vien/features/splash/presentation/screens/splash_screen.dart';
-import 'package:thien_dao_thu_vien/features/story/presentation/screens/story_detail_screen.dart';
+import 'package:app_doctruyen/core/models/chapter.dart';
+import 'package:app_doctruyen/core/models/story.dart';
+import 'package:app_doctruyen/features/auth/presentation/screens/login_screen.dart';
+import 'package:app_doctruyen/features/home/presentation/screens/home_screen.dart';
+import 'package:app_doctruyen/features/reader/presentation/screens/reader_screen.dart';
+import 'package:app_doctruyen/features/splash/presentation/screens/splash_screen.dart';
+import 'package:app_doctruyen/features/story/presentation/screens/story_detail_screen.dart';
 
 /// Tên các route — dùng để navigate thay vì string cứng
 abstract class AppRoutes {
@@ -25,19 +26,19 @@ abstract class AppRoutes {
 
 /// GoRouter instance dùng cho toàn bộ app
 final appRouter = GoRouter(
-  initialLocation: AppRoutes.splash,
+  initialLocation: AppRoutes.home,
   debugLogDiagnostics: true,
   routes: [
     // ── Splash ──────────────────────────────────────────────────
     GoRoute(
       path: AppRoutes.splash,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const Scaffold(), // const SplashScreen(),
     ),
 
     // ── Auth ────────────────────────────────────────────────────
     GoRoute(
       path: AppRoutes.login,
-      builder: (context, state) => const LoginScreen(),
+      builder: (context, state) => const Scaffold(), // const LoginScreen(),
     ),
 
     // ── Home ────────────────────────────────────────────────────
@@ -51,17 +52,7 @@ final appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.story,
       builder: (context, state) {
-        final story = state.extra as Story?;
-        final slug = state.pathParameters['slug'] ?? '';
-        final fallback = Story(
-          id: 0,
-          title: slug,
-          slug: slug,
-          author: '',
-          status: StoryStatus.ongoing,
-          createdAt: DateTime.now(),
-        );
-        return StoryDetailScreen(story: story ?? fallback);
+        return const Scaffold(); // StoryDetailScreen(story: story ?? fallback);
       },
     ),
 
@@ -70,49 +61,7 @@ final appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.chapter,
       builder: (context, state) {
-        final story = state.extra as Story?;
-        final slug = state.pathParameters['slug'] ?? '';
-        final chapterNumber =
-            int.tryParse(state.pathParameters['number'] ?? '1') ?? 1;
-
-        // Mock chapter — thay bằng load từ Riverpod provider sau
-        final mockChapter = Chapter(
-          id: chapterNumber,
-          storyId: story?.id ?? 0,
-          chapterNumber: chapterNumber,
-          title: 'Chương $chapterNumber',
-          content: '', // ReaderScreen dùng built-in mock content khi rỗng
-          wordCount: 2500,
-          createdAt: DateTime.now(),
-          prevChapter: chapterNumber > 1
-              ? ChapterMeta(
-                  id: chapterNumber - 1,
-                  chapterNumber: chapterNumber - 1,
-                  title: 'Chương ${chapterNumber - 1}',
-                  createdAt: DateTime.now(),
-                )
-              : null,
-          nextChapter: ChapterMeta(
-            id: chapterNumber + 1,
-            chapterNumber: chapterNumber + 1,
-            title: 'Chương ${chapterNumber + 1}',
-            createdAt: DateTime.now(),
-          ),
-        );
-
-        final fallbackStory = Story(
-          id: 0,
-          title: slug,
-          slug: slug,
-          author: '',
-          status: StoryStatus.ongoing,
-          createdAt: DateTime.now(),
-        );
-
-        return ReaderScreen(
-          story: story ?? fallbackStory,
-          chapter: mockChapter,
-        );
+        return const Scaffold(); // ReaderScreen(story: story ?? fallbackStory, chapter: mockChapter);
       },
     ),
   ],

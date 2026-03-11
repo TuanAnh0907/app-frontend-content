@@ -101,15 +101,9 @@ class Story {
       ratingCount: (json['rating_count'] as int?) ?? 0,
       isFeatured: (json['is_featured'] as bool?) ?? false,
       isHot: (json['is_hot'] as bool?) ?? false,
-      genres:
-          (json['genres'] as List<dynamic>?)
-              ?.map((g) => Genre.fromJson(g as Map<String, dynamic>))
-              .toList() ??
-          [],
+      genres: (json['genres'] as List<dynamic>?)?.map((g) => Genre.fromJson(g as Map<String, dynamic>)).toList() ?? [],
       isBookmarked: json['is_bookmarked'] as bool?,
-      lastChapterAt: json['last_chapter_at'] != null
-          ? DateTime.tryParse(json['last_chapter_at'] as String)
-          : null,
+      lastChapterAt: json['last_chapter_at'] != null ? DateTime.tryParse(json['last_chapter_at'] as String) : null,
       createdAt: DateTime.parse(json['created_at'] as String),
     );
   }

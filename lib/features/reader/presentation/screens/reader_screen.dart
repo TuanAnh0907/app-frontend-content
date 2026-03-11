@@ -9,13 +9,13 @@
 //   - Lưu tiến độ tự động (TODO: kết nối API)
 //   - Hiển thị % progress đọc
 
+import 'package:app_doctruyen/core/constants/app_colors.dart';
+import 'package:app_doctruyen/core/constants/app_text_styles.dart';
+import 'package:app_doctruyen/core/models/chapter.dart';
+import 'package:app_doctruyen/core/models/story.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:thien_dao_thu_vien/core/constants/app_colors.dart';
-import 'package:thien_dao_thu_vien/core/constants/app_text_styles.dart';
-import 'package:thien_dao_thu_vien/core/models/chapter.dart';
-import 'package:thien_dao_thu_vien/core/models/story.dart';
 
 /// Cài đặt giao diện Reader — lưu local (SharedPreferences sau)
 class ReaderSettings {
@@ -23,17 +23,9 @@ class ReaderSettings {
   final double lineHeight;
   final ReaderTheme theme;
 
-  const ReaderSettings({
-    this.fontSize = 17.0,
-    this.lineHeight = 1.85,
-    this.theme = ReaderTheme.dark,
-  });
+  const ReaderSettings({this.fontSize = 17.0, this.lineHeight = 1.85, this.theme = ReaderTheme.dark});
 
-  ReaderSettings copyWith({
-    double? fontSize,
-    double? lineHeight,
-    ReaderTheme? theme,
-  }) => ReaderSettings(
+  ReaderSettings copyWith({double? fontSize, double? lineHeight, ReaderTheme? theme}) => ReaderSettings(
     fontSize: fontSize ?? this.fontSize,
     lineHeight: lineHeight ?? this.lineHeight,
     theme: theme ?? this.theme,
@@ -73,7 +65,7 @@ class ReaderScreen extends StatefulWidget {
 }
 
 class _ReaderScreenState extends State<ReaderScreen> {
-  late Chapter _chapter = widget.chapter;
+  late final Chapter _chapter = widget.chapter;
   ReaderSettings _settings = const ReaderSettings();
   final _scrollController = ScrollController();
 
@@ -164,20 +156,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
               right: 0,
               child: Container(
                 color: Colors.black87,
-                padding: EdgeInsets.only(
-                  top: MediaQuery.of(context).padding.top + 4,
-                  left: 4,
-                  right: 16,
-                  bottom: 8,
-                ),
+                padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 4, left: 4, right: 16, bottom: 8),
                 child: Row(
                   children: [
                     IconButton(
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        color: Colors.white,
-                        size: 20,
-                      ),
+                      icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 20),
                       onPressed: () => context.pop(),
                     ),
                     const SizedBox(width: 4),
@@ -187,29 +170,19 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         children: [
                           Text(
                             widget.story.title,
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 12,
-                            ),
+                            style: const TextStyle(color: Colors.white70, fontSize: 12),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                           Text(
                             'Chương ${_chapter.chapterNumber}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
                           ),
                         ],
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(
-                        Icons.settings_rounded,
-                        color: Colors.white70,
-                      ),
+                      icon: const Icon(Icons.settings_rounded, color: Colors.white70),
                       onPressed: _openSettings,
                     ),
                   ],
@@ -255,10 +228,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         // Progress %
                         Text(
                           '${(_readPercent * 100).toInt()}%',
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 13,
-                          ),
+                          style: const TextStyle(color: Colors.white70, fontSize: 13),
                         ),
 
                         // Next
@@ -287,13 +257,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
     showModalBottomSheet(
       context: context,
       backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      builder: (_) => _ReaderSettingsSheet(
-        settings: _settings,
-        onChanged: (s) => setState(() => _settings = s),
-      ),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+      builder: (_) => _ReaderSettingsSheet(settings: _settings, onChanged: (s) => setState(() => _settings = s)),
     );
   }
 
@@ -352,10 +317,7 @@ class _ReaderSettingsSheetState extends State<_ReaderSettingsSheet> {
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.textHint,
-                borderRadius: BorderRadius.circular(2),
-              ),
+              decoration: BoxDecoration(color: AppColors.textHint, borderRadius: BorderRadius.circular(2)),
             ),
           ),
           const SizedBox(height: 20),
@@ -363,9 +325,7 @@ class _ReaderSettingsSheetState extends State<_ReaderSettingsSheet> {
           // Font size
           Text(
             'Cỡ chữ: ${_s.fontSize.toInt()}px',
-            style: AppTextStyles.bodySmall.copyWith(
-              color: AppColors.textPrimary,
-            ),
+            style: AppTextStyles.bodySmall.copyWith(color: AppColors.textPrimary),
           ),
           Slider(
             value: _s.fontSize,
@@ -383,9 +343,7 @@ class _ReaderSettingsSheetState extends State<_ReaderSettingsSheet> {
           // Line height
           Text(
             'Giãn dòng: ${_s.lineHeight.toStringAsFixed(2)}',
-            style: AppTextStyles.bodySmall.copyWith(
-              color: AppColors.textPrimary,
-            ),
+            style: AppTextStyles.bodySmall.copyWith(color: AppColors.textPrimary),
           ),
           Slider(
             value: _s.lineHeight,
@@ -403,12 +361,7 @@ class _ReaderSettingsSheetState extends State<_ReaderSettingsSheet> {
           const SizedBox(height: 12),
 
           // Theme selector
-          Text(
-            'Giao diện',
-            style: AppTextStyles.bodySmall.copyWith(
-              color: AppColors.textPrimary,
-            ),
-          ),
+          Text('Giao diện', style: AppTextStyles.bodySmall.copyWith(color: AppColors.textPrimary)),
           const SizedBox(height: 10),
           Row(
             children: ReaderTheme.values
@@ -421,17 +374,12 @@ class _ReaderSettingsSheetState extends State<_ReaderSettingsSheet> {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       margin: const EdgeInsets.only(right: 12),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 18,
-                        vertical: 10,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                       decoration: BoxDecoration(
                         color: t.background,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: _s.theme == t
-                              ? AppColors.primary
-                              : AppColors.divider,
+                          color: _s.theme == t ? AppColors.primary : AppColors.divider,
                           width: _s.theme == t ? 2 : 1,
                         ),
                       ),
@@ -439,9 +387,7 @@ class _ReaderSettingsSheetState extends State<_ReaderSettingsSheet> {
                         t.label,
                         style: TextStyle(
                           color: t.textColor,
-                          fontWeight: _s.theme == t
-                              ? FontWeight.bold
-                              : FontWeight.normal,
+                          fontWeight: _s.theme == t ? FontWeight.bold : FontWeight.normal,
                         ),
                       ),
                     ),
@@ -463,12 +409,7 @@ class _NavButton extends StatelessWidget {
   final VoidCallback onTap;
   final bool alignRight;
 
-  const _NavButton({
-    required this.label,
-    required this.enabled,
-    required this.onTap,
-    this.alignRight = false,
-  });
+  const _NavButton({required this.label, required this.enabled, required this.onTap, this.alignRight = false});
 
   @override
   Widget build(BuildContext context) {
@@ -476,11 +417,7 @@ class _NavButton extends StatelessWidget {
       onTap: enabled ? onTap : null,
       child: Text(
         label,
-        style: TextStyle(
-          color: enabled ? Colors.white : Colors.white30,
-          fontSize: 13,
-          fontWeight: FontWeight.w500,
-        ),
+        style: TextStyle(color: enabled ? Colors.white : Colors.white30, fontSize: 13, fontWeight: FontWeight.w500),
       ),
     );
   }

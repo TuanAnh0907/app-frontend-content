@@ -9,13 +9,7 @@ class Genre {
   final String? description;
   final int storyCount;
 
-  const Genre({
-    required this.id,
-    required this.name,
-    required this.slug,
-    this.description,
-    this.storyCount = 0,
-  });
+  const Genre({required this.id, required this.name, required this.slug, this.description, this.storyCount = 0});
 
   factory Genre.fromJson(Map<String, dynamic> json) => Genre(
     id: json['id'] as int,

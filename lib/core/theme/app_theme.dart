@@ -4,6 +4,7 @@
 // Tất cả màu sắc và font đều lấy từ AppColors & AppTextStyles.
 
 import 'package:flutter/material.dart';
+
 import '../constants/app_colors.dart';
 import '../constants/app_text_styles.dart';
 
@@ -53,33 +54,20 @@ abstract class AppTheme {
         // produces the same visual 20% opacity (0.2 * 255 ≈ 51) and is
         // compatible across Flutter versions.
         indicatorColor: AppColors.primary.withAlpha(51),
-        labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>(
-          (_) => AppTextStyles.bodySmall,
-        ),
+        labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((_) => AppTextStyles.bodySmall),
       ),
 
       // ── Card ───────────────────────────────────────────────────
-      cardTheme: const CardThemeData(
-        color: AppColors.surface,
-        elevation: 0,
-        margin: EdgeInsets.zero,
-      ),
+      cardTheme: const CardThemeData(color: AppColors.surface, elevation: 0, margin: EdgeInsets.zero),
 
       // ── Divider ────────────────────────────────────────────────
-      dividerTheme: const DividerThemeData(
-        color: AppColors.divider,
-        thickness: 1,
-        space: 0,
-      ),
+      dividerTheme: const DividerThemeData(color: AppColors.divider, thickness: 1, space: 0),
 
       // ── Input ──────────────────────────────────────────────────
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surfaceVariant,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
         hintStyle: AppTextStyles.bodyMedium,
       ),
 
@@ -90,17 +78,13 @@ abstract class AppTheme {
           foregroundColor: AppColors.background,
           textStyle: AppTextStyles.labelLarge,
           minimumSize: const Size.fromHeight(50),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
       ),
     );
   }
 
   /// Light theme (tùy chọn - sẽ hoàn thiện sau)
-  static ThemeData get light => dark.copyWith(
-    brightness: Brightness.light,
-    scaffoldBackgroundColor: const Color(0xFFF5F5F5),
-  );
+  static ThemeData get light =>
+      dark.copyWith(brightness: Brightness.light, scaffoldBackgroundColor: const Color(0xFFF5F5F5));
 }

@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'app_colors.dart';
 
 /// Text styles dùng thống nhất trong toàn bộ UI
@@ -69,8 +70,12 @@ abstract class AppTextStyles {
 
   // ── Aliases ngắn gọn (dùng trong các screens) ────────────────────
   static TextStyle get heading1 => h1;
+
   static TextStyle get heading2 => h2;
+
   static TextStyle get heading3 => h3;
+
   static TextStyle get body => bodyLarge;
+
   static TextStyle get caption => bodySmall;
 }

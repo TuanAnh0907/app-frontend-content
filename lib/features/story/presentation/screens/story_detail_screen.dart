@@ -3,15 +3,17 @@
 // Hiển thị: ảnh bìa, tên, tác giả, thống kê, mô tả collapsible,
 // thể loại, danh sách chương preview, nút Đọc và Theo dõi.
 
+import 'package:app_doctruyen/core/constants/app_colors.dart';
+import 'package:app_doctruyen/core/constants/app_text_styles.dart';
+import 'package:app_doctruyen/core/models/chapter.dart';
+import 'package:app_doctruyen/core/models/story.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:thien_dao_thu_vien/core/constants/app_colors.dart';
-import 'package:thien_dao_thu_vien/core/constants/app_text_styles.dart';
-import 'package:thien_dao_thu_vien/core/models/chapter.dart';
-import 'package:thien_dao_thu_vien/core/models/story.dart';
 
 class StoryDetailScreen extends StatefulWidget {
   final Story story;
+
   const StoryDetailScreen({super.key, required this.story});
 
   @override
@@ -65,10 +67,7 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
             pinned: true,
             backgroundColor: AppColors.background,
             leading: IconButton(
-              icon: const Icon(
-                Icons.arrow_back_ios_new_rounded,
-                color: Colors.white,
-              ),
+              icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
               onPressed: () => context.pop(),
             ),
             actions: [
@@ -83,11 +82,10 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
                 children: [
                   // Ảnh bìa blur làm nền
                   if (story.coverImage != null)
-                    Image.network(
-                      story.coverImage!,
+                    CachedNetworkImage(
+                      imageUrl: story.coverImage!,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) =>
-                          Container(color: AppColors.surface),
+                      errorWidget: (context, url, error) => Container(color: AppColors.surface),
                     )
                   else
                     Container(color: AppColors.surface),
@@ -118,17 +116,22 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
                             width: 100,
                             height: 140,
                             child: story.coverImage != null
-                                ? Image.network(
-                                    story.coverImage!,
+                                ? CachedNetworkImage(
+                                    imageUrl: story.coverImage!,
                                     fit: BoxFit.cover,
+                                    placeholder: (context, url) => Container(
+                                      color: AppColors.surfaceVariant,
+                                      child: const Center(
+                                          child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
+                                    ),
+                                    errorWidget: (context, url, error) => Container(
+                                      color: AppColors.surfaceVariant,
+                                      child: const Icon(Icons.book, color: AppColors.textHint, size: 40),
+                                    ),
                                   )
                                 : Container(
                                     color: AppColors.surfaceVariant,
-                                    child: const Icon(
-                                      Icons.book,
-                                      color: AppColors.textHint,
-                                      size: 40,
-                                    ),
+                                    child: const Icon(Icons.book, color: AppColors.textHint, size: 40),
                                   ),
                           ),
                         ),
@@ -139,10 +142,7 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 3,
-                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
                                   color: story.status == StoryStatus.completed
                                       ? AppColors.success
@@ -161,26 +161,16 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
                               const SizedBox(height: 6),
                               Text(
                                 story.title,
-                                style: AppTextStyles.heading3.copyWith(
-                                  color: Colors.white,
-                                ),
+                                style: AppTextStyles.heading3.copyWith(color: Colors.white),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: 4),
-                              Text(
-                                story.author,
-                                style: AppTextStyles.bodySmall.copyWith(
-                                  color: Colors.white70,
-                                ),
-                              ),
+                              Text(story.author, style: AppTextStyles.bodySmall.copyWith(color: Colors.white70)),
                               const SizedBox(height: 8),
                               Row(
                                 children: [
-                                  _StatChip(
-                                    icon: Icons.remove_red_eye_outlined,
-                                    value: _formatCount(story.viewCount),
-                                  ),
+                                  _StatChip(icon: Icons.remove_red_eye_outlined, value: _formatCount(story.viewCount)),
                                   const SizedBox(width: 12),
                                   _StatChip(
                                     icon: Icons.star_rounded,
@@ -213,16 +203,11 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
                 // Thể loại
                 if (story.genres.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 12,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     child: Wrap(
                       spacing: 8,
                       runSpacing: 6,
-                      children: story.genres
-                          .map((g) => _GenreChip(name: g.name))
-                          .toList(),
+                      children: story.genres.map((g) => _GenreChip(name: g.name)).toList(),
                     ),
                   ),
 
@@ -234,18 +219,9 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _DetailStat(
-                        label: 'Chương',
-                        value: '${story.chapterCount}',
-                      ),
-                      _DetailStat(
-                        label: 'Lượt xem',
-                        value: _formatCount(story.viewCount),
-                      ),
-                      _DetailStat(
-                        label: 'Theo dõi',
-                        value: _formatCount(story.followCount),
-                      ),
+                      _DetailStat(label: 'Chương', value: '${story.chapterCount}'),
+                      _DetailStat(label: 'Lượt xem', value: _formatCount(story.viewCount)),
+                      _DetailStat(label: 'Theo dõi', value: _formatCount(story.followCount)),
                       _DetailStat(label: 'Đánh giá', value: '${story.rating}⭐'),
                     ],
                   ),
@@ -255,8 +231,7 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
 
                 // Mô tả (collapse/expand)
                 GestureDetector(
-                  onTap: () =>
-                      setState(() => _isDescExpanded = !_isDescExpanded),
+                  onTap: () => setState(() => _isDescExpanded = !_isDescExpanded),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
@@ -265,20 +240,13 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
                         Text(
                           story.description ?? 'Chưa có mô tả.',
                           maxLines: _isDescExpanded ? null : 3,
-                          overflow: _isDescExpanded
-                              ? TextOverflow.visible
-                              : TextOverflow.ellipsis,
-                          style: AppTextStyles.body.copyWith(
-                            color: AppColors.textSecondary,
-                            height: 1.6,
-                          ),
+                          overflow: _isDescExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+                          style: AppTextStyles.body.copyWith(color: AppColors.textSecondary, height: 1.6),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           _isDescExpanded ? 'Thu gọn ▲' : 'Xem thêm ▼',
-                          style: AppTextStyles.caption.copyWith(
-                            color: AppColors.primary,
-                          ),
+                          style: AppTextStyles.caption.copyWith(color: AppColors.primary),
                         ),
                       ],
                     ),
@@ -289,30 +257,15 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
 
                 // Header danh sách chương
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        '📋 Danh sách chương',
-                        style: AppTextStyles.heading3.copyWith(
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
+                      Text('📋 Danh sách chương', style: AppTextStyles.heading3.copyWith(color: AppColors.textPrimary)),
                       TextButton.icon(
                         onPressed: () {},
-                        icon: const Icon(
-                          Icons.list_rounded,
-                          size: 16,
-                          color: AppColors.primary,
-                        ),
-                        label: const Text(
-                          'Tất cả',
-                          style: TextStyle(color: AppColors.primary),
-                        ),
+                        icon: const Icon(Icons.list_rounded, size: 16, color: AppColors.primary),
+                        label: const Text('Tất cả', style: TextStyle(color: AppColors.primary)),
                         style: TextButton.styleFrom(
                           padding: EdgeInsets.zero,
                           minimumSize: const Size(0, 0),
@@ -326,12 +279,7 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
                 // Preview 10 chương đầu
                 ..._chapters
                     .take(10)
-                    .map(
-                      (ch) => _ChapterTile(
-                        chapter: ch,
-                        onTap: () => _openReader(ch.chapterNumber),
-                      ),
-                    ),
+                    .map((ch) => _ChapterTile(chapter: ch, onTap: () => _openReader(ch.chapterNumber))),
 
                 const SizedBox(height: 100), // Padding cho bottom bar
               ],
@@ -353,32 +301,17 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
             OutlinedButton.icon(
               onPressed: () => setState(() => _isBookmarked = !_isBookmarked),
               icon: Icon(
-                _isBookmarked
-                    ? Icons.bookmark_rounded
-                    : Icons.bookmark_border_rounded,
-                color: _isBookmarked
-                    ? AppColors.accent
-                    : AppColors.textSecondary,
+                _isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                color: _isBookmarked ? AppColors.accent : AppColors.textSecondary,
               ),
               label: Text(
                 _isBookmarked ? 'Đang theo dõi' : 'Theo dõi',
-                style: TextStyle(
-                  color: _isBookmarked
-                      ? AppColors.accent
-                      : AppColors.textSecondary,
-                ),
+                style: TextStyle(color: _isBookmarked ? AppColors.accent : AppColors.textSecondary),
               ),
               style: OutlinedButton.styleFrom(
-                side: BorderSide(
-                  color: _isBookmarked ? AppColors.accent : AppColors.textHint,
-                ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 10,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                side: BorderSide(color: _isBookmarked ? AppColors.accent : AppColors.textHint),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
             const SizedBox(width: 12),
@@ -392,9 +325,7 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   textStyle: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
@@ -422,11 +353,8 @@ class _StatChip extends StatelessWidget {
   final IconData icon;
   final String value;
   final Color color;
-  const _StatChip({
-    required this.icon,
-    required this.value,
-    this.color = Colors.white70,
-  });
+
+  const _StatChip({required this.icon, required this.value, this.color = Colors.white70});
 
   @override
   Widget build(BuildContext context) => Row(
@@ -442,29 +370,22 @@ class _StatChip extends StatelessWidget {
 class _DetailStat extends StatelessWidget {
   final String label;
   final String value;
+
   const _DetailStat({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      Text(
-        value,
-        style: AppTextStyles.heading3.copyWith(
-          color: AppColors.textPrimary,
-          fontSize: 16,
-        ),
-      ),
+      Text(value, style: AppTextStyles.heading3.copyWith(color: AppColors.textPrimary, fontSize: 16)),
       const SizedBox(height: 2),
-      Text(
-        label,
-        style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
-      ),
+      Text(label, style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary)),
     ],
   );
 }
 
 class _GenreChip extends StatelessWidget {
   final String name;
+
   const _GenreChip({required this.name});
 
   @override
@@ -477,10 +398,7 @@ class _GenreChip extends StatelessWidget {
     ),
     child: Text(
       name,
-      style: AppTextStyles.caption.copyWith(
-        color: AppColors.primary,
-        fontWeight: FontWeight.w600,
-      ),
+      style: AppTextStyles.caption.copyWith(color: AppColors.primary, fontWeight: FontWeight.w600),
     ),
   );
 }
@@ -488,6 +406,7 @@ class _GenreChip extends StatelessWidget {
 class _ChapterTile extends StatelessWidget {
   final ChapterMeta chapter;
   final VoidCallback onTap;
+
   const _ChapterTile({required this.chapter, required this.onTap});
 
   @override
@@ -497,21 +416,14 @@ class _ChapterTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: AppColors.divider, width: 0.5),
-          ),
+          border: Border(bottom: BorderSide(color: AppColors.divider, width: 0.5)),
         ),
         child: Row(
           children: [
             // Số chương
             SizedBox(
               width: 40,
-              child: Text(
-                '${chapter.chapterNumber}',
-                style: AppTextStyles.caption.copyWith(
-                  color: AppColors.textHint,
-                ),
-              ),
+              child: Text('${chapter.chapterNumber}', style: AppTextStyles.caption.copyWith(color: AppColors.textHint)),
             ),
             // Tên chương
             Expanded(
@@ -520,18 +432,14 @@ class _ChapterTile extends StatelessWidget {
                 children: [
                   Text(
                     chapter.title,
-                    style: AppTextStyles.bodySmall.copyWith(
-                      color: AppColors.textPrimary,
-                    ),
+                    style: AppTextStyles.bodySmall.copyWith(color: AppColors.textPrimary),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 2),
                   Text(
                     '${chapter.estimatedMinutes} phút đọc · ${chapter.viewCount} lượt xem',
-                    style: AppTextStyles.caption.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
+                    style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -541,23 +449,16 @@ class _ChapterTile extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: AppColors.accent.withOpacity(0.2),
+                  color: AppColors.accent.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(4),
                   border: Border.all(color: AppColors.accent, width: 0.5),
                 ),
                 child: Text(
                   'VIP',
-                  style: AppTextStyles.caption.copyWith(
-                    color: AppColors.accent,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: AppTextStyles.caption.copyWith(color: AppColors.accent, fontWeight: FontWeight.bold),
                 ),
               ),
-            const Icon(
-              Icons.chevron_right_rounded,
-              color: AppColors.textHint,
-              size: 20,
-            ),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.textHint, size: 20),
           ],
         ),
       ),

@@ -6,7 +6,8 @@
 abstract class AppConstants {
   // ── API ──────────────────────────────────────────────────────────
   /// Base URL của Laravel backend (thay đổi khi deploy)
-  static const String baseUrl = 'http://10.0.2.2:8000/api/v1';
+  /// Base URL của Laravel backend (Sửa lại port nếu chạy artisan serve)
+  static const String baseUrl = 'http://192.168.50.244/api/v1';
   static const int connectTimeout = 10000; // ms
   static const int receiveTimeout = 15000; // ms
 
