@@ -4,13 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:app_doctruyen/core/models/chapter.dart';
-import 'package:app_doctruyen/core/models/story.dart';
-import 'package:app_doctruyen/features/auth/presentation/screens/login_screen.dart';
 import 'package:app_doctruyen/features/home/presentation/screens/home_screen.dart';
-import 'package:app_doctruyen/features/reader/presentation/screens/reader_screen.dart';
-import 'package:app_doctruyen/features/splash/presentation/screens/splash_screen.dart';
-import 'package:app_doctruyen/features/story/presentation/screens/story_detail_screen.dart';
 
 /// Tên các route — dùng để navigate thay vì string cứng
 abstract class AppRoutes {
